@@ -13,9 +13,6 @@ public class EnemySlime : MonoBehaviour
     private bool isDie;
 
     [SerializeField] private EnemyState state;
-
-    [SerializeField] private const float idleWaitTime = 3f;
-    [SerializeField] private const float patrolWaitTime = 5f;
     
     [Header("AI Details")]
     private NavMeshAgent agent;
@@ -112,9 +109,27 @@ public class EnemySlime : MonoBehaviour
 
     private IEnumerator IdleRoutine()
     {
-        yield return new WaitForSeconds(idleWaitTime);
+        yield return new WaitForSeconds(gameManager.idleWaitTime);
 
-        if (Random.Range(0, 100) < 50)
+        StayStill(50);
+    }
+
+    private IEnumerator PatrolRoutine()
+    {
+        yield return new WaitUntil(() => agent.remainingDistance <= 0);
+
+        StayStill(30);
+    }
+
+    private int Rand()
+    {
+        int rand = Random.Range(0, 100);
+        return rand;
+    }
+    
+    private void StayStill(int stayThreshold)
+    {
+        if (Rand() <= stayThreshold)
         {
             ChangeState(EnemyState.IDLE);
         }
@@ -122,13 +137,6 @@ public class EnemySlime : MonoBehaviour
         {
             ChangeState(EnemyState.PATROL);
         }
-    }
-
-    private IEnumerator PatrolRoutine()
-    {
-        yield return new WaitForSeconds(patrolWaitTime);
-
-        ChangeState(EnemyState.IDLE);
     }
 
 }

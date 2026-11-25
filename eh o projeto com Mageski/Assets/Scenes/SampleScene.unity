@@ -8138,6 +8138,7 @@ MonoBehaviour:
   - {fileID: 797130460}
   - {fileID: 1204125689}
   - {fileID: 1781062042}
+  idleWaitTime: 0
 --- !u!4 &1047845338
 Transform:
   m_ObjectHideFlags: 0
