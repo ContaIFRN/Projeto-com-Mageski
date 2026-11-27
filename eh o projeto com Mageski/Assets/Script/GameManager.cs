@@ -14,6 +14,8 @@ public enum EnemyState
 public class GameManager : MonoBehaviour
 {
     
+    public Transform player;
+    
     [Header ("Slime AI")]
     public Transform[] slimeWayPoints;
     public float idleWaitTime;

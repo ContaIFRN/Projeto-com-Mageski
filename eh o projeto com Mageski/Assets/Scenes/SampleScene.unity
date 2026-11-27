@@ -8133,12 +8133,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cee13446c1880b74abf77369371c6948, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  player: {fileID: 1416649643}
   slimeWayPoints:
   - {fileID: 1981645123}
   - {fileID: 797130460}
   - {fileID: 1204125689}
   - {fileID: 1781062042}
-  idleWaitTime: 0
+  idleWaitTime: 5
 --- !u!4 &1047845338
 Transform:
   m_ObjectHideFlags: 0

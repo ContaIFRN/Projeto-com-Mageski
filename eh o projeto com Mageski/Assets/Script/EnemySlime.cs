@@ -32,7 +32,7 @@ public class EnemySlime : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        StateManager();
     }
 
     private void GetHit(int amount)
@@ -48,6 +48,7 @@ public class EnemySlime : MonoBehaviour
         if (hp > 0)
         {
             anim.SetTrigger("getHit");
+            ChangeState(EnemyState.FURY);
         }
         else
         {
@@ -77,6 +78,10 @@ public class EnemySlime : MonoBehaviour
                 break;
             case EnemyState.FOLLOW:
                 break;
+            case EnemyState.FURY:
+                destination = gameManager.player.position;
+                agent.destination = destination;
+                break;
             
         }
     }
@@ -101,8 +106,13 @@ public class EnemySlime : MonoBehaviour
                 agent.destination = destination;
                 StartCoroutine(PatrolRoutine());
                 break;
+            case EnemyState.FURY:
+                destination = transform.position;
+                agent.destination = destination;
+                break;
             case EnemyState.ALERT:
                 break;
+            
             
         }
     }
