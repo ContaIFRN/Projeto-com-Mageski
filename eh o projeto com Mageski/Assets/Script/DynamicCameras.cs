@@ -2,8 +2,11 @@ using UnityEngine;
 
 public class DynamicCameras : MonoBehaviour
 {
-    [Header("Cameras")]
+    [Header("Cameras")] 
+    [SerializeField] private GameObject camA;
     [SerializeField] GameObject camB;
+    
+    
     
     private void OnTriggerEnter(Collider other)
     {
@@ -24,4 +27,15 @@ public class DynamicCameras : MonoBehaviour
                 break;
         }
     }
+
+    private void LookingAtDirection()
+    {
+        if (Input.GetButtonDown("Fire2"))
+        {
+            camA.transform.position = view.position;
+        }
+    }
+
 }
+
+    

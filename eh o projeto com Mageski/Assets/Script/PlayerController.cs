@@ -19,6 +19,7 @@ public class PlayerController : MonoBehaviour
     //Area dedicada para as configuracoes do player
     [Header("Player Settings")]
     [SerializeField] private float movementSpeed;
+    [SerializeField] private Transform viewPosition;
 
     [Header("Attack")] 
     [SerializeField] private ParticleSystem fxAttack;
